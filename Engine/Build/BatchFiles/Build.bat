@@ -49,6 +49,7 @@ if not exist ..\Build\BatchFiles\Build.bat goto Error_BatchFileInWrongLocation
 set UBTPath="..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll"
 
 rem ## Verify that dotnet is present
+set UE_USE_SYSTEM_DOTNET=1
 call "%~dp0GetDotnetPath.bat"
 if errorlevel 1 goto Error_NoDotnetSDK
 REM ## Skip msbuild detection if using dotnet as this is done for us by dotnet-cli

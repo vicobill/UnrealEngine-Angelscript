@@ -16,6 +16,7 @@ rem ## in order to run.  It's possible the user acquired source but did not down
 if not exist ..\Build\BinaryPrerequisitesMarker.dat goto Error_MissingBinaryPrerequisites
 
 rem ## Verify that dotnet is present
+set UE_USE_SYSTEM_DOTNET=1
 call "%~dp0GetDotnetPath.bat"
 if errorlevel 1 goto Error_NoDotnetSDK
 REM ## Skip msbuild detection if using dotnet as this is done for us by dotnet-cli
